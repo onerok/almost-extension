@@ -30,6 +30,10 @@
 This repository holds every line of the browser extension the Chrome Web Store and Firefox Add-ons
 list as *Almost: PoE2 Trade Tool*, so you can check what it does before you install it.
 
+> **This fork sends no error reports.** They are turned off in
+> [`background.ts`](src/extension/app/background.ts) for every browser; what this README says about
+> sending them describes the original extension and its store builds.
+
 ## Contents
 
 - [From guide to listing](#from-guide-to-listing)

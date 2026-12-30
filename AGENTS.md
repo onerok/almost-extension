@@ -54,6 +54,8 @@ This is the security boundary: the page names one of a closed set of request kin
 
 ### Error reports
 
+**This fork sends none:** `reportsAreAllowed` in `background.ts` always refuses, and `error-reports/reports-turned-off/reports-turned-off.spec.ts` guards it. Keep both when merging upstream. The rest of the pipeline is untouched and works as follows.
+
 Content scripts send reports to the background, which alone posts them to almost.trade. Besides errors there are "suspicions": fixed labels for things like a page with no badgeable item. Reports are deduplicated and capped per page load, and must never include the page address, the item or login data.
 
 ### Build differences
@@ -62,7 +64,7 @@ Content scripts send reports to the background, which alone posts them to almost
 | --- | --- | --- | --- |
 | Badge hosts | optional, granted from `badge-offer.html` | required | required at install |
 | `badge-offer.html` (framed by almost.trade) | included | included | left out |
-| Error reports | sent | sent | only with the user's data-collection permission |
+| Error reports (upstream; off in this fork) | sent | sent | only with the user's data-collection permission |
 
 Outside store mode, in either browser, the site script also matches `localhost` and `127.0.0.1:4300`. Manifest permissions live in `wxt.config.ts`; the README documents every permission, request and report as promises to users, so keep it in step with any change to them.
 

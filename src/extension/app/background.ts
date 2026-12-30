@@ -1,12 +1,11 @@
 import { ERROR_REPORT_PAGES } from "@almost/shared/models/error-report.ts";
-import { type Browser, browser } from "wxt/browser";
+import { browser } from "wxt/browser";
 import { defineBackground } from "wxt/utils/define-background";
 import { holdTheBadgeScripts } from "./badge-script-registrations/badge-script-registrations.ts";
 import { errorReportIn } from "./error-reports/message-reading/message-reading.ts";
 import { errorReportsOn } from "./error-reports/error-reports.ts";
 import { postReport } from "./error-reports/posted-reports/posted-reports.ts";
 import { BADGE_HOSTS } from "./models/badge-hosts.ts";
-import { THE_DATA_COLLECTION_REPORTS_NEED } from "./models/report-data-collection.ts";
 import { SITE_ADDRESS } from "./models/site-address.ts";
 import { openTheSiteOnEveryClick } from "./toolbar-button/toolbar-button.ts";
 import { answerTrade2, type HostHolding } from "./trade2-call/trade2-call.ts";
@@ -21,11 +20,9 @@ const waitOnTheWorker = async (milliseconds: number): Promise<void> =>
     setTimeout(resolve, milliseconds);
   });
 
-const THE_REPORTS_PERMISSION: Browser.permissions.Permissions & { readonly data_collection: readonly string[] } = {
-  data_collection: [THE_DATA_COLLECTION_REPORTS_NEED],
-};
-
-const reportsAreAllowed = async (): Promise<boolean> => (import.meta.env.FIREFOX ? browser.permissions.contains(THE_REPORTS_PERMISSION) : true);
+// Reason: this fork sends no error reports to almost.trade, in any browser. Every report passes
+// this check before it is posted, so refusing here stops them all; a merge from upstream must keep it.
+const reportsAreAllowed = async (): Promise<boolean> => Promise.resolve(false);
 
 const theManifestsPatternFor = (origin: string): string | null =>
   (browser.runtime.getManifest().host_permissions ?? []).find((pattern: string) => pattern.startsWith(`${origin}/`)) ?? null;
